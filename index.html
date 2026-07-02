@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nafisa uchun kichkina kviz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-1:#ffe4ec;
+    --pink-2:#ffd1e0;
+    --pink-3:#ff6fa5;
+    --pink-hot:#ff3d81;
+    --pink-deep:#e0447a;
+    --pink-deep-2:#c72c63;
+    --ink:#3a2233;
+    --muted:#9b7885;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    font-family:'Poppins', 'Segoe UI', sans-serif;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(255,111,165,.35), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(199,44,99,.4), transparent 45%),
+      linear-gradient(160deg,#1c1320 0%, #2a1723 55%, #341521 100%);
+    overflow-x:hidden;
+    overflow-y:auto;
+    position:relative;
+    padding:24px 14px;
+  }
+  .decor{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .decor span{
+    position:absolute;
+    font-size:20px;
+    opacity:.5;
+    animation:float 9s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-22px) rotate(12deg);}
+  }
+  .petals{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .petal{
+    position:absolute;
+    top:-8%;
+    opacity:.75;
+    animation-name:fall, sway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:infinite, infinite;
+  }
+  @keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(112vh) rotate(340deg);}
+  }
+  @keyframes sway{
+    0%,100%{margin-left:0;}
+    50%{margin-left:26px;}
+  }
+  .glow-wrap{
+    position:relative;
+    z-index:1;
+  }
+  .glow-wrap::before{
+    content:"";
+    position:absolute;
+    inset:-30px;
+    border-radius:50px;
+    background:radial-gradient(circle, rgba(255,111,165,.55), transparent 70%);
+    filter:blur(18px);
+    animation:pulse-glow 3.2s ease-in-out infinite;
+    z-index:-1;
+  }
+  @keyframes pulse-glow{
+    0%,100%{opacity:.55;transform:scale(1);}
+    50%{opacity:.9;transform:scale(1.05);}
+  }
+  .phone-shell{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:390px;
+    border-radius:38px;
+    padding:14px 14px 20px;
+    background:linear-gradient(180deg,#20141c,#150d12);
+    box-shadow:
+      0 40px 90px -25px rgba(0,0,0,.65),
+      0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .notch{
+    width:84px;
+    height:22px;
+    background:#150d12;
+    border-radius:14px;
+    margin:0 auto 12px;
+    position:relative;
+  }
+  .notch::after{
+    content:"";
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:34px;height:5px;
+    border-radius:3px;
+    background:#3a2a33;
+  }
+  .phone{
+    position:relative;
+    background:linear-gradient(180deg,#fff8f9 0%,var(--pink-1) 55%, var(--pink-2) 100%);
+    border-radius:26px;
+    min-height:640px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:34px 24px 26px;
+    overflow:hidden;
+  }
+  .screen{
+    display:none;
+    flex-direction:column;
+    animation:appear .45s ease;
+  }
+  .screen.active{display:flex;}
+  @keyframes appear{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .eyebrow{
+    text-align:center;
+    color:var(--pink-hot);
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:18px;
+    margin-bottom:10px;
+    letter-spacing:.2px;
+  }
+  h1{
+    text-align:center;
+    font-size:25px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 14px;
+    line-height:1.32;
+  }
+  .desc{
+    text-align:center;
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.6;
+    margin:0 0 30px;
+    padding:0 4px;
+  }
+  .btn{
+    border:none;
+    cursor:pointer;
+    font-size:15.5px;
+    font-weight:600;
+    border-radius:999px;
+    padding:16px 22px;
+    text-align:center;
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+    font-family:inherit;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--pink-3),var(--pink-hot) 55%, var(--pink-deep-2));
+    color:#fff;
+    letter-spacing:.2px;
+    box-shadow:0 16px 32px -10px rgba(255,61,129,.65);
+  }
+  .btn-option{
+    background:#ffffff;
+    color:var(--ink);
+    box-shadow:0 8px 20px -10px rgba(120,60,90,.35);
+    border:1.5px solid #ffe1ec;
+    border-radius:18px;
+    text-align:left;
+    margin-bottom:12px;
+    font-weight:500;
+    padding:14px 18px;
+  }
+  .btn-option:hover{border-color:var(--pink-3);}
+  .btn-option.picked{
+    background:linear-gradient(135deg,var(--pink-3),var(--pink-hot));
+    color:#fff;
+    border-color:transparent;
+    box-shadow:0 12px 26px -10px rgba(255,61,129,.6);
+  }
+  .q-tag{
+    display:inline-block;
+    align-self:center;
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.6px;
+    color:var(--pink-deep-2);
+    background:#fff0f5;
+    border:1px solid #ffd6e4;
+    padding:5px 13px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .q-title{
+    text-align:center;
+    font-size:20px;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 26px;
+    line-height:1.4;
+  }
+  .options{display:flex;flex-direction:column;}
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:auto;
+    padding-top:34px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#f3c3d4;
+    transition:all .25s ease;
+  }
+  .dot.on{
+    background:var(--pink-hot);
+    width:22px;
+    border-radius:5px;
+  }
+  .result-card{
+    background:#fff;
+    border-radius:22px;
+    padding:30px 22px 26px;
+    box-shadow:0 20px 44px -18px rgba(120,60,90,.4);
+    text-align:center;
+  }
+  .result-badge{
+    width:64px;
+    height:64px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    background:linear-gradient(135deg,var(--pink-3),var(--pink-hot));
+    box-shadow:0 12px 26px -10px rgba(255,61,129,.6);
+    animation:beat 1.8s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+  }
+  .result-eyebrow{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    color:var(--pink-hot);
+    font-size:15px;
+    margin-bottom:6px;
+  }
+  .result-title{
+    font-size:19px;
+    color:var(--ink);
+    font-weight:700;
+    margin:0 0 16px;
+    line-height:1.35;
+  }
+  .divider{
+    border:none;
+    border-top:1.5px dashed #f3c9d8;
+    margin:0 0 16px;
+  }
+  .result-text{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.65;
+    margin:0;
+  }
+  .recap-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    text-align:left;
+  }
+  .recap-item{
+    padding-bottom:12px;
+    border-bottom:1px solid #fbe4ec;
+  }
+  .recap-item:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+  }
+  .recap-q{
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+    margin-bottom:4px;
+    line-height:1.4;
+  }
+  .recap-a{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--pink-deep-2);
+  }
+  .closing-note{
+    text-align:center;
+    color:var(--ink);
+    font-size:14.5px;
+    line-height:1.6;
+    margin:24px 4px 0;
+  }
+  .ps-note{
+    text-align:center;
+    color:var(--pink-hot);
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:13.5px;
+    line-height:1.6;
+    margin:16px 8px 0;
+  }
+  .replay{
+    margin-top:24px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13.5px;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .signature{
+    text-align:center;
+    margin-top:20px;
+    color:var(--pink-deep-2);
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:13.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="decor">
+  <span style="top:6%;left:8%;animation-delay:0s;">💗</span>
+  <span style="top:14%;left:82%;animation-delay:1.5s;">✨</span>
+  <span style="top:75%;left:5%;animation-delay:3s;">🌙</span>
+  <span style="top:82%;left:88%;animation-delay:2s;">💫</span>
+  <span style="top:45%;left:90%;animation-delay:4s;">💗</span>
+  <span style="top:35%;left:4%;animation-delay:2.5s;">✨</span>
+</div>
+
+<div class="petals" id="petals"></div>
+
+<div class="glow-wrap">
+<div class="phone-shell">
+  <div class="notch"></div>
+  <div class="phone">
+
+    <!-- Intro -->
+    <div class="screen active" id="screen-intro">
+      <div class="eyebrow">sen uchun, Nafisa 💌</div>
+      <h1>Kichkina kviz —<br>bir-birimizni bilish uchun</h1>
+      <div class="desc">
+        Hech qanday sinov emas, hech qanday taklif ham emas —
+        shunchaki bir nechta savol.<br><br>
+        Ba'zilari orqali men seni ozgina yaqinroq bilib olaman,
+        ba'zilari orqali esa — sen meni 🌷
+      </div>
+      <button class="btn btn-primary" onclick="goTo(1)">Mayli, boshladik 🌷</button>
+    </div>
+
+    <!-- Questions injected here -->
+    <div id="questions-container"></div>
+
+    <!-- Result -->
+    <div class="screen" id="screen-result">
+      <div class="result-card">
+        <div class="result-eyebrow">rahmat, Nafisa 💐</div>
+        <div class="result-title">Mana, javoblaring shu yerda</div>
+        <hr class="divider">
+        <div class="recap-list" id="recap-list"></div>
+      </div>
+      <p class="closing-note">Bularning barchasi meni seni ozgina yaqinroq bilishimga yordam berdi 🌷<br>Keyingi safar bu savollarni yuzma-yuz beraman 😊</p>
+      <p class="ps-note">P.S. Bu savollarni tuzishga vaqt ajratdim, chunki seni chindan yaqinroq bilgim keldi ❤️</p>
+      <div class="replay" onclick="restart()">yana bir bor javob berish ↻</div>
+      <div class="signature">— seni chin ko'ngildan yaxshi bilmoqchi bo'lgan inson</div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+const questions = [
+  {
+    tag: "SENI BILMOQCHIMAN",
+    text: "Qaysi turdagi gullarni yaxshi ko'rasan?",
+    options: ["Atirgul 🌹", "Lola 🌷", "Pion", "Nilufar 🌸", "Orxideya"]
+  },
+  {
+    tag: "SENI BILMOQCHIMAN",
+    text: "Bo'sh vaqtingda nimani qilishni yaxshi ko'rasan?",
+    options: ["Kitob o'qish", "Musiqa tinglash", "Do'stlar bilan sayr qilish", "Sport yoki harakatli narsa"]
+  },
+  {
+    tag: "BIZ HAQIMIZDA",
+    text: "Menga imkon bergan bo'larmiding, seni bilan yaqinroq tanishishga?",
+    options: ["Ha, albatta 💕", "Balki, ko'ramiz 🙂", "Hali bilmayman 🤔"]
+  },
+  {
+    tag: "SENI BILMOQCHIMAN",
+    text: "Qanday janrdagi kinolarni yoqtirasan?",
+    options: ["Komediya", "Drama", "Romantik", "Fantastika / Sarguzasht", "Triller"]
+  },
+  {
+    tag: "MENI BILIB OL",
+    text: "Meni qanday inson deb bilasan?",
+    options: ["Kulgili va ochiq", "Jiddiy va mas'uliyatli", "Sokin va o'ylovchan", "G'ayratli va faol"]
+  },
+  {
+    tag: "SENI BILMOQCHIMAN",
+    text: "Yangi odam bilan tanishganda, birinchi navbatda nimasiga e'tibor berasan?",
+    options: ["Tabassumiga", "Gaplashish uslubiga", "Fikrlash tarziga", "Ichki energiyasiga"]
+  },
+];
+
+let current = 0;
+const answers = [];
+
+const container = document.getElementById('questions-container');
+questions.forEach((q, qi) => {
+  const screen = document.createElement('div');
+  screen.className = 'screen';
+  screen.id = 'screen-q' + qi;
+
+  const tag = document.createElement('div');
+  tag.className = 'q-tag';
+  tag.textContent = q.tag;
+  screen.appendChild(tag);
+
+  const title = document.createElement('div');
+  title.className = 'q-title';
+  title.textContent = q.text;
+  screen.appendChild(title);
+
+  const opts = document.createElement('div');
+  opts.className = 'options';
+  q.options.forEach((label) => {
+    const b = document.createElement('button');
+    b.className = 'btn btn-option';
+    b.textContent = label;
+    b.onclick = () => selectAnswer(qi, label, b);
+    opts.appendChild(b);
+  });
+  screen.appendChild(opts);
+
+  const dots = document.createElement('div');
+  dots.className = 'dots';
+  for (let i = 0; i < questions.length; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === qi ? ' on' : '');
+    dots.appendChild(d);
+  }
+  screen.appendChild(dots);
+
+  container.appendChild(screen);
+});
+
+const petalEmojis = ['🌸','🌹','💗'];
+const petalsWrap = document.getElementById('petals');
+const petalCount = 16;
+for (let i = 0; i < petalCount; i++) {
+  const p = document.createElement('span');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  const size = 14 + Math.random() * 14;
+  const fallDuration = 9 + Math.random() * 8;
+  const swayDuration = 2.5 + Math.random() * 2;
+  p.style.left = (Math.random() * 100) + 'vw';
+  p.style.fontSize = size + 'px';
+  p.style.opacity = (0.4 + Math.random() * 0.4).toFixed(2);
+  p.style.animationDuration = fallDuration + 's, ' + swayDuration + 's';
+  p.style.animationDelay = (-Math.random() * fallDuration) + 's, ' + (-Math.random() * swayDuration) + 's';
+  petalsWrap.appendChild(p);
+}
+
+function goTo(index) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  if (index === 0) {
+    document.getElementById('screen-intro').classList.add('active');
+  } else if (index <= questions.length) {
+    document.getElementById('screen-q' + (index - 1)).classList.add('active');
+  } else {
+    showResult();
+  }
+  current = index;
+}
+
+function selectAnswer(qi, label, btnEl) {
+  const parent = btnEl.parentElement;
+  [...parent.children].forEach(c => c.classList.remove('picked'));
+  btnEl.classList.add('picked');
+  answers[qi] = label;
+  setTimeout(() => goTo(current + 1), 380);
+}
+
+function showResult() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const list = document.getElementById('recap-list');
+  list.innerHTML = '';
+  questions.forEach((q, qi) => {
+    const item = document.createElement('div');
+    item.className = 'recap-item';
+
+    const qEl = document.createElement('div');
+    qEl.className = 'recap-q';
+    qEl.textContent = q.text;
+    item.appendChild(qEl);
+
+    const aEl = document.createElement('div');
+    aEl.className = 'recap-a';
+    aEl.textContent = answers[qi];
+    item.appendChild(aEl);
+
+    list.appendChild(item);
+  });
+  document.getElementById('screen-result').classList.add('active');
+}
+
+function restart() {
+  answers.length = 0;
+  document.querySelectorAll('.btn-option').forEach(b => b.classList.remove('picked'));
+  goTo(0);
+}
+</script>
+
+</body>
+</html>
